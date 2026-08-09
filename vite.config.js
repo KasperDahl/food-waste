@@ -45,6 +45,11 @@ export default defineConfig(() => {
         filename: 'sw.js',
         registerType: 'prompt',
         injectRegister: false, // we register manually in main.js
+        // Emit crossorigin="use-credentials" on <link rel="manifest">. Required
+        // behind Cloudflare Access: without it Chrome fetches the manifest with
+        // credentials omitted, Access returns the Google login HTML, manifest
+        // parse fails silently, and Chrome downgrades install to a shortcut.
+        useCredentials: true,
         manifest: {
           id: '/',
           scope: '/',
