@@ -1,5 +1,6 @@
 <script>
   import { onMount } from 'svelte'
+  import UpdatePrompt from './UpdatePrompt.svelte'
 
   /* global __API_URL__ */
   // In dev: /api/food-waste (Vite proxy adds the auth header, no token in browser).
@@ -240,6 +241,8 @@
     </div>
   {/if}
 </main>
+
+<UpdatePrompt />
 
 <style>
   /* ── Reset / base ───────────────────────────────────────────────────────── */
